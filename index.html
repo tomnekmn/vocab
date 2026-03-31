@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocab10 — Ôn từ vựng lớp 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" onerror="this.remove()">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+--bg: #f4f3ef;
+--surface: #ffffff;
+--surface2: #eceae3;
+--border: #d0cec5;
+--text: #111110;
+--text2: #4a4843;
+--text3: #7a776f;
+--accent: #2d5c3e;
+--accent2: #3f7f56;
+--accent-light: #d4eddc;
+--danger: #a92d20;
+--danger-light: #fbe8e6;
+--warn: #b8680e;
+--warn-light: #fceedd;
+--radius: 14px;
+--radius-sm: 8px;
+--shadow: 0 2px 12px rgba(0,0,0,.07);
+--shadow-lg: 0 8px 32px rgba(0,0,0,.12);
+--transition: .2s cubic-bezier(.4,0,.2,1);
+--card-h: 260px;
+}
+
+[data-theme="dark"] {
+--bg: #141412;
+--surface: #1e1d1b;
+--surface2: #272522;
+--border: #302e2b;
+--text: #f0ede6;
+--text2: #9e9b94;
+--text3: #605d57;
+--accent: #5a9e74;
+--accent2: #7bc494;
+--accent-light: #1a2e20;
+--danger: #e05545;
+--danger-light: #2a1714;
+--warn: #e09a2b;
+--warn-light: #2a200f;
+--shadow: 0 2px 12px rgba(0,0,0,.3);
+--shadow-lg: 0 8px 32px rgba(0,0,0,.4);
+}
+
+html { scroll-behavior: smooth; }
+body {
+font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+background: var(--bg);
+color: var(--text);
+min-height: 100vh;
+transition: background var(--transition), color var(--transition);
+-webkit-font-smoothing: antialiased;
+font-size: 16px;
+line-height: 1.5;
+}
+
+/* ===== LAYOUT ===== */
+.app { max-width: 680px; margin: 0 auto; padding: 0 16px 80px; }
+
+/* ===== HEADER ===== */
+header {
+display: flex; align-items: center; justify-content: space-between;
+padding: 20px 0 16px;
+border-bottom: 1px solid var(--border);
+margin-bottom: 28px;
+}
+.logo { font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em; display: flex; align-items: center; gap: 8px; }
+.logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.header-actions { display: flex; gap: 8px; align-items: center; }
+
+/* ===== BUTTONS ===== */
+.btn {
+display: inline-flex; align-items: center; gap: 6px;
+padding: 9px 16px; border-radius: var(--radius-sm);
+font-family: inherit; font-size: .875rem; font-weight: 500;
+cursor: pointer; border: none; transition: all var(--transition);
+white-space: nowrap;
+}
+.btn-icon { width: 36px; height: 36px; padding: 0; justify-content: center; border-radius: var(--radius-sm); background: var(--surface2); color: var(--text2); border: 1px solid var(--border); font-size: 1rem; cursor: pointer; transition: all var(--transition); }
+.btn-icon:hover { background: var(--border); color: var(--text); }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent2); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(90,158,116,.35); }
+.btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+.btn-secondary:hover { background: var(--border); }
+.btn-ghost { background: transparent; color: var(--text2); border: 1px solid transparent; }
+.btn-ghost:hover { background: var(--surface2); color: var(--text); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { opacity: .9; }
+.btn:active { transform: scale(.97); }
+
+/* ===== HOME SCREEN ===== */
+.home-title { font-size: 1.6rem; font-weight: 600; letter-spacing: -.03em; margin-bottom: 6px; }
+.home-sub { color: var(--text2); font-size: .9rem; margin-bottom: 28px; }
+
+.mode-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
+.mode-card {
+background: var(--surface);
+border: 2px solid var(--border);
+border-radius: var(--radius);
+padding: 20px 18px;
+cursor: pointer;
+transition: all var(--transition);
+user-select: none;
+box-shadow: var(--shadow);
+min-height: 110px;
+}
+.mode-card:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(0,0,0,.12); transform: translateY(-2px); }
+.mode-card.selected { border-color: var(--accent); background: var(--accent-light); box-shadow: 0 0 0 1px var(--accent); }
+.mode-icon { font-size: 1.6rem; margin-bottom: 10px; display: block; }
+.mode-name { font-weight: 700; font-size: .95rem; margin-bottom: 4px; color: var(--text); }
+.mode-desc { font-size: .78rem; color: var(--text2); line-height: 1.4; }
+
+.section-label { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text3); margin-bottom: 10px; display: block; }
+
+/* ===== TOPIC SELECTOR ===== */
+.topic-group { margin-bottom: 18px; }
+.topic-group-title {
+font-size: .78rem; font-weight: 700; color: var(--accent);
+padding: 5px 10px; background: var(--accent-light);
+border-radius: var(--radius-sm); margin-bottom: 9px;
+border-left: 3px solid var(--accent);
+display: block;
+letter-spacing: .02em;
+}
+.topic-group-count { font-weight: 400; opacity: .7; margin-left: 6px; }
+.topic-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.topic-chip {
+padding: 6px 13px; border-radius: 20px; font-size: .8rem; font-weight: 600;
+background: var(--surface); border: 2px solid var(--border);
+cursor: pointer; transition: all var(--transition); user-select: none;
+display: inline-flex; align-items: center; gap: 5px;
+color: var(--text2);
+box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+.topic-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+.topic-chip.selected { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(45,92,62,.3); }
+.chip-count { font-size: .7rem; opacity: .75; font-weight: 500; }
+
+/* ===== WORD PICKER (custom mode) ===== */
+.word-search { width: 100%; padding: 10px 14px; font-family: inherit; font-size: .875rem; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-sm); color: var(--text); outline: none; transition: border var(--transition); margin-bottom: 12px; }
+.word-search:focus { border-color: var(--accent); }
+.word-list { max-height: 280px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.word-item { display: flex; align-items: center; gap: 10px; padding: 9px 14px; cursor: pointer; transition: background var(--transition); border-bottom: 1px solid var(--border); }
+.word-item:last-child { border-bottom: none; }
+.word-item:hover { background: var(--surface2); }
+.word-item.selected { background: var(--accent-light); }
+.word-check { width: 18px; height: 18px; border-radius: 4px; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all var(--transition); }
+.word-item.selected .word-check { background: var(--accent); border-color: var(--accent); }
+.word-check svg { width: 11px; height: 11px; stroke: #fff; stroke-width: 2.5; fill: none; opacity: 0; transition: opacity var(--transition); }
+.word-item.selected .word-check svg { opacity: 1; }
+.word-name { font-size: .83rem; font-weight: 500; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.word-meaning { font-size: .75rem; color: var(--text2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 160px; }
+
+.select-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.selected-count { font-size: .82rem; color: var(--text2); }
+.selected-count strong { color: var(--accent); font-weight: 600; }
+
+/* ===== PRACTICE TYPE ===== */
+.practice-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.practice-type {
+flex: 1; min-width: 100px; padding: 12px 10px; text-align: center;
+border: 1.5px solid var(--border); border-radius: var(--radius);
+cursor: pointer; transition: all var(--transition); user-select: none;
+background: var(--surface);
+}
+.practice-type:hover { border-color: var(--accent); }
+.practice-type.selected { border-color: var(--accent); background: var(--accent-light); }
+.practice-type .pt-icon { font-size: 1.4rem; margin-bottom: 6px; }
+.practice-type .pt-name { font-size: .8rem; font-weight: 600; }
+
+/* ===== START BUTTON ===== */
+.start-bar { position: sticky; bottom: 16px; margin-top: 24px; }
+.start-btn-wrap { background: var(--bg); padding: 12px 0 0; }
+.btn-start { width: 100%; padding: 14px; font-size: 1rem; border-radius: var(--radius); justify-content: center; }
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar-wrap { margin-bottom: 20px; }
+.progress-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: .82rem; color: var(--text2); }
+.progress-track { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width .4s cubic-bezier(.4,0,.2,1); }
+
+/* ===== ROUND BADGE ===== */
+.round-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 20px; font-size: .75rem; font-weight: 600; letter-spacing: .03em; background: var(--surface2); color: var(--text2); border: 1px solid var(--border); }
+.round-badge.r1 { background: var(--accent-light); color: var(--accent); border-color: var(--accent); }
+.round-badge.r2 { background: var(--warn-light); color: var(--warn); border-color: var(--warn); }
+.round-badge.r3 { background: var(--danger-light); color: var(--danger); border-color: var(--danger); }
+
+/* ===== FLASHCARD ===== */
+.flashcard-area { perspective: 1200px; margin: 0 auto 20px; max-width: 520px; }
+.flashcard-inner {
+position: relative; width: 100%; height: var(--card-h);
+transform-style: preserve-3d; transition: transform .5s cubic-bezier(.4,0,.2,1);
+cursor: pointer;
+}
+.flashcard-inner.flipped { transform: rotateY(180deg); }
+.card-face {
+position: absolute; inset: 0; border-radius: var(--radius);
+background: var(--surface); border: 1.5px solid var(--border);
+box-shadow: var(--shadow-lg); backface-visibility: hidden;
+display: flex; flex-direction: column; align-items: center; justify-content: center;
+padding: 28px 24px; gap: 12px; text-align: center;
+transition: border-color var(--transition), box-shadow var(--transition);
+}
+.card-face:hover { border-color: var(--accent); box-shadow: 0 12px 40px rgba(0,0,0,.15); }
+.card-front { }
+.card-back { transform: rotateY(180deg); }
+.card-label { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text3); margin-bottom: 4px; }
+.card-word { font-size: 1.5rem; font-weight: 600; letter-spacing: -.02em; color: var(--text); line-height: 1.3; }
+.card-ipa {
+font-family: 'DM Mono', 'Consolas', 'Menlo', 'Courier New', monospace; font-size: .95rem; color: var(--text2);
+background: var(--surface2); border: 1px solid var(--border);
+padding: 5px 12px; border-radius: 6px; cursor: pointer;
+transition: all var(--transition); display: flex; align-items: center; gap: 6px;
+}
+.card-ipa:hover { background: var(--accent-light); color: var(--accent); border-color: var(--accent); }
+.card-ipa.speaking { animation: pulse-ipa .6s ease-in-out; }
+@keyframes pulse-ipa { 0%,100%{transform:scale(1)} 50%{transform:scale(1.04); background: var(--accent-light); } }
+.card-meaning { font-size: 1.1rem; color: var(--text); font-weight: 500; line-height: 1.4; }
+.card-hint { font-size: .78rem; color: var(--text3); margin-top: 4px; }
+.card-tap-hint { font-size: .75rem; color: var(--text3); text-align: center; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 5px; }
+
+/* Flashcard actions */
+.fc-actions { display: flex; gap: 10px; justify-content: center; margin-top: 4px; }
+.fc-actions .btn { flex: 1; justify-content: center; max-width: 200px; padding: 11px; }
+.btn-knew { background: var(--accent-light); color: var(--accent); border: 1.5px solid var(--accent); }
+.btn-knew:hover { background: var(--accent); color: #fff; }
+.btn-repeat { background: var(--danger-light); color: var(--danger); border: 1.5px solid var(--danger); }
+.btn-repeat:hover { background: var(--danger); color: #fff; }
+
+/* ===== MATCHING GAME ===== */
+.match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+.match-col { display: flex; flex-direction: column; gap: 8px; }
+.match-tile {
+padding: 12px 14px; border-radius: var(--radius-sm);
+background: var(--surface); border: 1.5px solid var(--border);
+font-size: .82rem; font-weight: 500; cursor: pointer;
+transition: all var(--transition); min-height: 52px;
+display: flex; align-items: center; line-height: 1.35;
+user-select: none;
+}
+.match-tile:hover { border-color: var(--accent); background: var(--accent-light); transform: translateY(-1px); }
+.match-tile.selected { border-color: var(--accent); background: var(--accent-light); transform: scale(1.01); }
+.match-tile.correct { border-color: var(--accent); background: var(--accent-light); opacity: .6; pointer-events: none; }
+.match-tile.wrong { border-color: var(--danger); background: var(--danger-light); animation: shake .35s; }
+.match-tile.matched { animation: match-pop .35s ease; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+@keyframes match-pop { 0%{transform:scale(1)} 50%{transform:scale(1.05)} 100%{transform:scale(1)} }
+
+/* ===== QUIZ (MCQ) ===== */
+.quiz-card {
+background: var(--surface); border: 1.5px solid var(--border);
+border-radius: var(--radius); padding: 28px 24px;
+box-shadow: var(--shadow); margin-bottom: 16px;
+animation: slide-in .3s cubic-bezier(.4,0,.2,1);
+}
+@keyframes slide-in { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+.quiz-q-label { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text3); margin-bottom: 8px; }
+.quiz-word { font-size: 1.5rem; font-weight: 600; letter-spacing: -.02em; margin-bottom: 6px; }
+.quiz-ipa { font-family: 'DM Mono', 'Consolas', 'Menlo', 'Courier New', monospace; font-size: .85rem; color: var(--text2); margin-bottom: 24px; }
+.quiz-opts { display: flex; flex-direction: column; gap: 9px; }
+.quiz-opt {
+padding: 13px 16px; border-radius: var(--radius-sm);
+background: var(--surface2); border: 1.5px solid var(--border);
+font-size: .875rem; cursor: pointer; transition: all var(--transition);
+display: flex; align-items: center; gap: 10px; text-align: left;
+}
+.quiz-opt:hover:not(.disabled) { border-color: var(--accent); background: var(--accent-light); transform: translateX(3px); }
+.quiz-opt.correct { border-color: var(--accent); background: var(--accent-light); }
+.quiz-opt.wrong { border-color: var(--danger); background: var(--danger-light); }
+.quiz-opt.disabled { cursor: not-allowed; }
+.opt-letter { width: 26px; height: 26px; border-radius: 6px; background: var(--border); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700; flex-shrink: 0; transition: all var(--transition); }
+.quiz-opt.correct .opt-letter { background: var(--accent); color: #fff; }
+.quiz-opt.wrong .opt-letter { background: var(--danger); color: #fff; }
+.quiz-feedback { text-align: center; margin-top: 14px; font-size: .85rem; font-weight: 500; min-height: 22px; }
+.quiz-feedback.ok { color: var(--accent); }
+.quiz-feedback.fail { color: var(--danger); }
+
+/* ===== RESULT SCREEN ===== */
+.result-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 32px 24px; text-align: center; box-shadow: var(--shadow-lg); animation: slide-in .4s ease; }
+.result-score { font-size: 4rem; font-weight: 700; letter-spacing: -.04em; color: var(--accent); line-height: 1; }
+.result-score-sub { font-size: .85rem; color: var(--text2); margin-top: 4px; }
+.result-stars { font-size: 2rem; margin: 16px 0 12px; }
+.result-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 6px; }
+.result-desc { font-size: .875rem; color: var(--text2); line-height: 1.6; }
+.result-stats { display: flex; gap: 12px; justify-content: center; margin: 20px 0; }
+.stat-pill { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px; text-align: center; }
+.stat-pill .sp-num { font-size: 1.4rem; font-weight: 700; }
+.stat-pill .sp-label { font-size: .72rem; color: var(--text2); }
+.stat-pill.good .sp-num { color: var(--accent); }
+.stat-pill.bad .sp-num { color: var(--danger); }
+.result-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+
+/* ===== TOAST ===== */
+.toast {
+position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+background: var(--text); color: var(--bg); padding: 10px 20px; border-radius: 10px;
+font-size: .82rem; font-weight: 500; opacity: 0; transition: all .3s ease; z-index: 1000; white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* ===== SESSION HEADER ===== */
+.session-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.session-info { display: flex; align-items: center; gap: 8px; }
+
+/* ===== WORD COUNT BAR ===== */
+.wcount-bar { font-size: .82rem; color: var(--text2); display: flex; align-items: center; gap: 6px; margin-bottom: 16px; }
+.wcount-bar strong { color: var(--text); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+.mode-cards { grid-template-columns: 1fr 1fr; }
+.card-word { font-size: 1.2rem; }
+:root { --card-h: 240px; }
+.quiz-word { font-size: 1.2rem; }
+.match-tile { font-size: .77rem; padding: 10px 12px; }
+}
+
+/* ===== SCROLLBAR ===== */
+.word-list::-webkit-scrollbar { width: 5px; }
+.word-list::-webkit-scrollbar-track { background: var(--surface2); }
+.word-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ===== DIVIDER ===== */
+hr.divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+/* hidden */
+.hidden { display: none !important; }
+
+/* ===== SPEAKING INDICATOR ===== */
+.speak-icon { font-size: .85rem; }
+
+/* ===== FC COUNTER ===== */
+.fc-counter { text-align: center; font-size: .78rem; color: var(--text3); margin-bottom: 8px; }
+
+/* ===== TIMER SETTINGS ===== */
+.timer-toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 10px; cursor: pointer; transition: border-color var(--transition); }
+.timer-toggle-row:hover { border-color: var(--accent); }
+.timer-toggle-row.active { border-color: var(--accent); background: var(--accent-light); }
+.timer-toggle-label { display: flex; align-items: center; gap: 9px; font-size: .875rem; font-weight: 500; }
+.timer-icon { font-size: 1.1rem; }
+.toggle-switch { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+.toggle-slider { position: absolute; inset: 0; background: var(--border); border-radius: 11px; transition: background var(--transition); cursor: pointer; }
+.toggle-slider::before { content: ''; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: transform var(--transition); }
+.toggle-switch input:checked + .toggle-slider { background: var(--accent); }
+.toggle-switch input:checked + .toggle-slider::before { transform: translateX(18px); }
+.timer-settings-panel { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.timer-setting-label { font-size: .82rem; color: var(--text2); white-space: nowrap; }
+.timer-presets { display: flex; gap: 6px; flex-wrap: wrap; }
+.timer-preset { padding: 5px 12px; border-radius: 20px; font-size: .78rem; font-weight: 600; background: var(--surface); border: 1.5px solid var(--border); cursor: pointer; transition: all var(--transition); }
+.timer-preset:hover { border-color: var(--accent); color: var(--accent); }
+.timer-preset.selected { background: var(--accent); border-color: var(--accent); color: #fff; }
+.timer-custom-wrap { display: flex; align-items: center; gap: 6px; }
+.timer-input { width: 56px; padding: 5px 8px; border-radius: 6px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; font-size: .82rem; font-weight: 600; text-align: center; outline: none; transition: border var(--transition); }
+.timer-input:focus { border-color: var(--accent); }
+
+/* ===== CIRCULAR TIMER ===== */
+.timer-ring-wrap { display: flex; flex-direction: column; align-items: center; margin-bottom: 10px; }
+.timer-ring-svg { width: 64px; height: 64px; transform: rotate(-90deg); }
+.timer-ring-bg { fill: none; stroke: var(--border); stroke-width: 5; }
+.timer-ring-fill { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset .25s linear, stroke .25s; }
+.timer-ring-fill.warning { stroke: var(--warn); }
+.timer-ring-fill.danger { stroke: var(--danger); }
+.timer-ring-text { fill: var(--text); font-family: 'DM Mono', 'Consolas', 'Menlo', monospace; font-size: 14px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+.timer-label { font-size: .7rem; color: var(--text3); margin-top: 3px; letter-spacing: .05em; }
+
+/* ===== MATCH BATCH TIMER BAR ===== */
+.match-timer-bar { height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; margin-bottom: 10px; }
+.match-timer-fill { height: 100%; border-radius: 3px; background: var(--accent); transition: width .25s linear, background .25s; }
+.match-timer-fill.warning { background: var(--warn); }
+.match-timer-fill.danger { background: var(--danger); }
+.match-timer-text { text-align: center; font-size: .75rem; font-family: 'DM Mono', monospace; color: var(--text2); margin-bottom: 6px; font-weight: 500; }
+.match-timer-text.warning { color: var(--warn); }
+.match-timer-text.danger { color: var(--danger); }
+
+/* ===== TIMEOUT OVERLAY ===== */
+.timeout-flash { animation: timeout-flash .4s ease; }
+@keyframes timeout-flash { 0%{background:var(--danger-light)} 100%{background:transparent} }
+</style>
+
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <div class="logo">
+      <span class="logo-dot"></span>
+      Vocab10
+    </div>
+    <div class="header-actions">
+      <button class="btn-icon" id="themeBtn" title="Đổi giao diện" aria-label="Toggle theme">🌙</button>
+      <button class="btn-icon" id="homeBtn" title="Về trang chủ" aria-label="Home">⌂</button>
+    </div>
+  </header>
+
+  <!-- ===== HOME ===== -->
+
+  <div id="screenHome">
+    <div class="home-title">Ôn từ vựng lớp 10</div>
+    <div class="home-sub">220 từ · 4 chủ đề · 10 chủ điểm</div>
+
+<div class="section-label">Chọn chế độ</div>
+<div class="mode-cards">
+  <div class="mode-card selected" data-mode="topic" onclick="selectMode('topic')">
+    <div class="mode-icon">📚</div>
+    <div class="mode-name">Theo chủ đề</div>
+    <div class="mode-desc">Chọn từng chủ điểm để ôn tập có chủ đích</div>
+  </div>
+  <div class="mode-card" data-mode="custom" onclick="selectMode('custom')">
+    <div class="mode-icon">✏️</div>
+    <div class="mode-name">Tự chọn từ</div>
+    <div class="mode-desc">Tích tay những từ bạn muốn ôn</div>
+  </div>
+</div>
+
+<!-- TOPIC MODE -->
+<div id="topicSelector">
+  <div class="section-label">Chọn chủ điểm</div>
+  <div id="topicGroups"></div>
+</div>
+
+<!-- CUSTOM MODE -->
+<div id="customSelector" class="hidden">
+  <div class="select-bar">
+    <div class="section-label" style="margin:0">Chọn từ vựng</div>
+    <div class="selected-count">Đã chọn: <strong id="customCount">0</strong></div>
+  </div>
+  <input class="word-search" id="wordSearch" placeholder="🔍 Tìm từ..." oninput="filterWords(this.value)">
+  <div class="word-list" id="wordList"></div>
+  <div style="display:flex;gap:8px;margin-top:10px;">
+    <button class="btn btn-secondary" style="font-size:.8rem;padding:7px 12px" onclick="selectAllWords()">Chọn tất cả</button>
+    <button class="btn btn-secondary" style="font-size:.8rem;padding:7px 12px" onclick="clearWords()">Bỏ chọn</button>
+  </div>
+</div>
+
+<hr class="divider">
+<div class="section-label">Phương thức luyện tập</div>
+<div class="practice-row">
+  <div class="practice-type selected" data-pt="flashcard" onclick="selectPractice('flashcard')">
+    <div class="pt-icon">🃏</div>
+    <div class="pt-name">Flashcard</div>
+  </div>
+  <div class="practice-type" data-pt="quiz" onclick="selectPractice('quiz')">
+    <div class="pt-icon">📝</div>
+    <div class="pt-name">Kiểm tra</div>
+  </div>
+</div>
+
+<hr class="divider">
+<div class="section-label">Tùy chọn bộ đếm giờ</div>
+<div class="timer-toggle-row" id="timerToggleRow" onclick="toggleTimerMode()">
+  <div class="timer-toggle-label">
+    <span class="timer-icon">⏱</span>
+    <div>
+      <div style="font-weight:600;font-size:.875rem">Chế độ bấm giờ</div>
+      <div style="font-size:.75rem;color:var(--text2)">Mỗi từ có giới hạn thời gian trả lời</div>
+    </div>
+  </div>
+  <label class="toggle-switch" onclick="event.stopPropagation()">
+    <input type="checkbox" id="timerCheckbox" onchange="syncTimerToggle()">
+    <span class="toggle-slider"></span>
+  </label>
+</div>
+<div class="timer-settings-panel hidden" id="timerPanel">
+  <div class="timer-setting-label">⏳ Thời gian / từ:</div>
+  <div class="timer-presets">
+    <div class="timer-preset selected" data-sec="5" onclick="selectTimerPreset(5,this)">5s</div>
+    <div class="timer-preset" data-sec="10" onclick="selectTimerPreset(10,this)">10s</div>
+    <div class="timer-preset" data-sec="15" onclick="selectTimerPreset(15,this)">15s</div>
+    <div class="timer-preset" data-sec="20" onclick="selectTimerPreset(20,this)">20s</div>
+    <div class="timer-preset" data-sec="0" onclick="selectTimerPreset(0,this)">Tùy chỉnh</div>
+  </div>
+  <div class="timer-custom-wrap hidden" id="timerCustomWrap">
+    <input type="number" class="timer-input" id="timerCustomInput" min="3" max="120" value="10" oninput="setCustomTimer(this.value)">
+    <span style="font-size:.78rem;color:var(--text2)">giây</span>
+  </div>
+</div>
+
+<div class="start-bar">
+  <div class="start-btn-wrap">
+    <button class="btn btn-primary btn-start" onclick="startSession()">Bắt đầu →</button>
+  </div>
+</div>
+
+  </div>
+
+  <!-- ===== FLASHCARD SESSION ===== -->
+
+  <div id="screenFlashcard" class="hidden">
+    <div class="session-header">
+      <div class="session-info">
+        <span id="fcRoundBadge" class="round-badge r1">Vòng 1</span>
+      </div>
+      <button class="btn btn-ghost" style="font-size:.8rem" onclick="endSession()">✕ Kết thúc</button>
+    </div>
+
+<div class="progress-bar-wrap">
+  <div class="progress-info">
+    <span id="fcProgress">1 / 20</span>
+    <span id="fcUnknownCount" style="color:var(--danger)"></span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="fcProgressFill" style="width:0%"></div></div>
+</div>
+
+<div class="fc-counter" id="fcCounter"></div>
+
+<div class="timer-ring-wrap hidden" id="fcTimerWrap">
+  <svg class="timer-ring-svg" viewBox="0 0 64 64">
+    <circle class="timer-ring-bg" cx="32" cy="32" r="27"/>
+    <circle class="timer-ring-fill" id="fcTimerRing" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="0"/>
+    <text class="timer-ring-text" x="32" y="32" transform="rotate(90,32,32)" id="fcTimerText">10</text>
+  </svg>
+  <div class="timer-label">giây</div>
+</div>
+
+<div class="card-tap-hint" id="fcHint">
+  <span>👆</span> Nhấn vào thẻ để lật
+</div>
+
+<div class="flashcard-area">
+  <div class="flashcard-inner" id="fcInner" onclick="flipCard()">
+    <div class="card-face card-front">
+      <div class="card-label">Từ tiếng Anh</div>
+      <div class="card-word" id="fcWord"></div>
+      <div class="card-hint">Nhấn để xem nghĩa →</div>
+    </div>
+    <div class="card-face card-back">
+      <div class="card-label">Nghĩa & Phát âm</div>
+      <div class="card-ipa" id="fcIpa" onclick="speakIPA(event)">
+        <span class="speak-icon">🔊</span>
+        <span id="fcIpaText"></span>
+      </div>
+      <div class="card-meaning" id="fcMeaning"></div>
+    </div>
+  </div>
+</div>
+
+<div class="fc-actions hidden" id="fcActions">
+  <button class="btn btn-repeat" onclick="markCard(false)">🔁 Chưa thuộc</button>
+  <button class="btn btn-knew" onclick="markCard(true)">✓ Thuộc rồi</button>
+</div>
+
+  </div>
+
+  <!-- ===== MATCHING SESSION ===== -->
+
+  <div id="screenMatch" class="hidden">
+    <div class="session-header">
+      <div class="session-info">
+        <span class="round-badge r1">Vòng 1 · Nối từ</span>
+      </div>
+      <button class="btn btn-ghost" style="font-size:.8rem" onclick="endSession()">✕ Kết thúc</button>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-info">
+        <span id="matchProgress">0 / 0</span>
+        <span id="matchScore" style="color:var(--accent)"></span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="matchProgressFill" style="width:0%"></div></div>
+    </div>
+    <div class="wcount-bar">Nối mỗi từ tiếng Anh với nghĩa tương ứng</div>
+    <div class="hidden" id="matchTimerSection">
+      <div class="match-timer-text" id="matchTimerText"></div>
+      <div class="match-timer-bar"><div class="match-timer-fill" id="matchTimerFill" style="width:100%"></div></div>
+    </div>
+    <div class="match-grid">
+      <div class="match-col" id="matchLeft"></div>
+      <div class="match-col" id="matchRight"></div>
+    </div>
+  </div>
+
+  <!-- ===== QUIZ SESSION ===== -->
+
+  <div id="screenQuiz" class="hidden">
+    <div class="session-header">
+      <div class="session-info">
+        <span id="quizRoundBadge" class="round-badge r2">Vòng 2 · Trắc nghiệm</span>
+      </div>
+      <button class="btn btn-ghost" style="font-size:.8rem" onclick="endSession()">✕ Kết thúc</button>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-info">
+        <span id="quizProgress">1 / 20</span>
+        <span id="quizScore" style="color:var(--accent)"></span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="quizProgressFill" style="width:0%"></div></div>
+    </div>
+    <div class="timer-ring-wrap hidden" id="quizTimerWrap" style="margin-bottom:12px">
+      <svg class="timer-ring-svg" viewBox="0 0 64 64">
+        <circle class="timer-ring-bg" cx="32" cy="32" r="27"/>
+        <circle class="timer-ring-fill" id="quizTimerRing" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="0"/>
+        <text class="timer-ring-text" x="32" y="32" transform="rotate(90,32,32)" id="quizTimerText">10</text>
+      </svg>
+      <div class="timer-label">giây</div>
+    </div>
+    <div id="quizCardArea"></div>
+    <div style="display:flex;justify-content:center;margin-top:4px">
+      <button class="btn btn-primary hidden" id="quizNextBtn" onclick="nextQuiz()">Tiếp theo →</button>
+    </div>
+  </div>
+
+  <!-- ===== RESULT ===== -->
+
+  <div id="screenResult" class="hidden">
+    <div class="result-card">
+      <div class="result-score" id="resultScore">85%</div>
+      <div class="result-score-sub" id="resultScoreSub">điểm</div>
+      <div class="result-stars" id="resultStars">⭐⭐⭐</div>
+      <div class="result-title" id="resultTitle">Xuất sắc!</div>
+      <div class="result-desc" id="resultDesc"></div>
+      <div class="result-stats">
+        <div class="stat-pill good"><div class="sp-num" id="rCorrect">0</div><div class="sp-label">Đúng</div></div>
+        <div class="stat-pill bad"><div class="sp-num" id="rWrong">0</div><div class="sp-label">Sai</div></div>
+        <div class="stat-pill"><div class="sp-num" id="rTotal">0</div><div class="sp-label">Tổng</div></div>
+      </div>
+      <div class="result-actions">
+        <button class="btn btn-primary" onclick="retrySession()">🔄 Làm lại</button>
+        <button class="btn btn-secondary" onclick="goHome()">← Về trang chủ</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== VOCABULARY DATA =====
+const VOCAB_RAW = [{"title":"1.1. OUR COMMUNITY","words":[]},{"title":"Chủ điểm 1.1.1: Local community","words":[{"word":"community helper (n.phr)","ipa":"/kəˈmjuːnəti ˈhelpə(r)/","meaning":"người phục vụ cộng đồng"},{"word":"connected (adj)","ipa":"/kəˈnektɪd/","meaning":"có liên quan với nhau, kết nối"},{"word":"cut down on (v.phr)","ipa":"/kʌt daʊn ɒn/","meaning":"cắt giảm"},{"word":"facility (n)","ipa":"/fəˈsɪləti/","meaning":"cơ sở vật chất"},{"word":"generate (v) → generation (n)","ipa":"/ˈdʒenəreɪt/ /ˌdʒenəˈreɪʃn/","meaning":"tạo ra, phát ra → sự phát điện"},{"word":"get on with sb","ipa":"/get ɒn wɪð/","meaning":"hòa hợp, có mối quan hệ tốt với ai"},{"word":"handicraft (n)","ipa":"/ˈhændɪkrɑːft/","meaning":"sản phẩm thủ công, đồ thủ công"},{"word":"household appliance (n.phr)","ipa":"/ˈhaʊshəʊld əˈplaɪəns/","meaning":"thiết bị gia dụng / đồ dùng gia đình"},{"word":"instruct (v)","ipa":"/ɪnˈstrʌkt/","meaning":"dạy, chỉ dẫn, hướng dẫn"},{"word":"look around (v.phr)","ipa":"/lʊk əˈraʊnd/","meaning":"ngắm nghía xung quanh, đi tham quan"},{"word":"monitor (v)","ipa":"/ˈmɒnɪtə(r)/","meaning":"theo dõi, bám sát"},{"word":"neighborhood (n) / neighbor (n)","ipa":"/ˈneɪbəhʊd/ /ˈneɪbər/","meaning":"khu phố / người hàng xóm"},{"word":"pass down = hand down (v.phr)","ipa":"/pɑːs daʊn/","meaning":"truyền lại"},{"word":"preserve (v)","ipa":"/prɪˈzɜːv/","meaning":"bảo tồn"},{"word":"origin (n) / originate (v)","ipa":"/ˈɒrɪdʒɪn/","meaning":"nguồn gốc / xuất phát / nguyên bản"},{"word":"remind sb of sth / remind + sb + to V","ipa":"/rɪˈmaɪnd/","meaning":"làm ai nhớ đến / nhắc nhở"},{"word":"run out of (v.phr)","ipa":"/rʌn aʊt əv/","meaning":"hết (hàng/thứ gì đó)"},{"word":"speciality (n)","ipa":"/ˌspeʃiˈæləti/","meaning":"đặc sản"},{"word":"symbolize (v)","ipa":"/ˈsɪmbəlaɪz/","meaning":"tượng trưng cho"},{"word":"take care of (v.phr)","ipa":"/teɪk ˈkeə(r) əv/","meaning":"chăm sóc"}]},{"title":"Chủ điểm 1.1.2: City Life","words":[{"word":"attract (v) / attractive (adj)","ipa":"/əˈtrækt/","meaning":"thu hút / hấp dẫn / sự cuốn hút"},{"word":"ban sb from doing sth","ipa":"/bæn/","meaning":"cấm ai đó làm gì"},{"word":"bustling (adj)","ipa":"/ˈbʌslɪŋ/","meaning":"hối hả, nhộn nhịp"},{"word":"break down (v.phr)","ipa":"/breɪk daʊn/","meaning":"hư, hỏng, trở nên tồi tệ"},{"word":"carry out (v.phr)","ipa":"/ˈkæri aʊt/","meaning":"thực hiện, tiến hành"},{"word":"come down with (v.phr)","ipa":"/kʌm daʊn wɪð/","meaning":"bị bệnh"},{"word":"congested (adj)","ipa":"/kənˈdʒestɪd/","meaning":"tắc nghẽn (giao thông)"},{"word":"concrete jungle (n.phr)","ipa":"/ˈkɒŋkriːt ˈdʒʌŋgl/","meaning":"rừng bê tông (khu vực nhiều nhà cao tầng)"},{"word":"construction site (n.phr)","ipa":"/kənˈstrʌkʃn saɪt/","meaning":"công trường xây dựng"},{"word":"criminal (n, adj) / crime (n)","ipa":"/ˈkrɪmɪnl/","meaning":"(người) tội phạm / (hành động) phạm tội"},{"word":"get around (v.phr)","ipa":"/get əˈraʊnd/","meaning":"đi quanh, di chuyển từ nơi này đến nơi khác"},{"word":"get stuck","ipa":"/get stʌk/","meaning":"mắc kẹt, bị kẹt"},{"word":"hang out (with) (v.phr)","ipa":"/hæŋ aʊt/","meaning":"đi chơi (với ai)"},{"word":"implement (v, n)","ipa":"/ˈɪmplɪment/","meaning":"thi hành, thực thi"},{"word":"itchy (adj)","ipa":"/ˈɪtʃi/","meaning":"ngứa, gây ngứa"},{"word":"leftover (n)","ipa":"/ˈleftəʊvə(r)/","meaning":"thức ăn thừa"},{"word":"potential (adj, n)","ipa":"/pəˈtenʃl/","meaning":"tiềm năng / khả năng"},{"word":"pricey (adj)","ipa":"/ˈpraɪsi/","meaning":"đắt"},{"word":"public amenity (n.phr)","ipa":"/ˈpʌblɪk əˈmiːnəti/","meaning":"tiện ích công cộng"},{"word":"update (v)","ipa":"/ˌʌpˈdeɪt/","meaning":"cập nhật"}]},{"title":"Chủ điểm 1.1.3: Healthy Living For Teens","words":[{"word":"accomplish (v)","ipa":"/əˈkʌmplɪʃ/","meaning":"đạt được"},{"word":"balance (v)","ipa":"/ˈbæləns/","meaning":"cân bằng"},{"word":"benefit (n, v) / beneficial (adj)","ipa":"/ˈbenɪfɪt/","meaning":"lợi ích / mang lại lợi ích / có lợi"},{"word":"bring about (v.phr)","ipa":"/brɪŋ əˈbaʊt/","meaning":"mang lại, gây ra"},{"word":"counsellor (n)","ipa":"/ˈkaʊnsələ(r)/","meaning":"cố vấn, người tư vấn"},{"word":"detox (v)","ipa":"/ˈdiːtɒks/","meaning":"thải độc"},{"word":"distract (v) / distraction (n)","ipa":"/dɪˈstrækt/","meaning":"làm sao nhãng / điều làm sao nhãng"},{"word":"do one's best (idm)","ipa":"/duː wʌns best/","meaning":"nỗ lực hết sức, cố gắng hết sức"},{"word":"due date (n)","ipa":"/ˈdjuː deɪt/","meaning":"hạn chót"},{"word":"fattening (adj)","ipa":"/ˈfætnɪŋ/","meaning":"gây béo phì"},{"word":"give priority to (idm)","ipa":"/gɪv praɪˈɒrəti tə/","meaning":"ưu tiên, đặt lên hàng đầu"},{"word":"look after (v.phr)","ipa":"/lʊk ˈɑːftə(r)/","meaning":"chăm sóc"},{"word":"maintain (v) / maintenance (n)","ipa":"/meɪnˈteɪn/","meaning":"duy trì / sự bảo dưỡng"},{"word":"mental health (n.phr)","ipa":"/ˈmentl helθ/","meaning":"sức khoẻ tinh thần"},{"word":"nourish (v) / nourishment (n)","ipa":"/ˈnɜːrɪʃ/","meaning":"nuôi dưỡng / sự nuôi dưỡng / bổ dưỡng"},{"word":"nutrient (n) / nutrition (n)","ipa":"/ˈnjuːtriənt/","meaning":"dưỡng chất / dinh dưỡng / tốt cho sức khoẻ"},{"word":"physical health (n.phr)","ipa":"/ˈfɪzɪkl helθ/","meaning":"sức khoẻ thể chất"},{"word":"optimistic (adj)","ipa":"/ˌɒptɪˈmɪstɪk/","meaning":"lạc quan"},{"word":"stressed out (adj)","ipa":"/strest aʊt/","meaning":"căng thẳng"},{"word":"well-balanced (adj)","ipa":"/ˌwel ˈbæləns t/","meaning":"cân bằng, đúng mực"}]},{"title":"1.2. OUR HERITAGE","words":[]},{"title":"Chủ điểm 1.2.1: Life in the past","words":[{"word":"ancient (adj)","ipa":"/ˈeɪnʃənt/","meaning":"cổ đại, lâu đời"},{"word":"ancestor (n)","ipa":"/ˈænsestə(r)/","meaning":"tổ tiên"},{"word":"breadwinner (n)","ipa":"/ˈbredwɪnər/","meaning":"lao động chính, trụ cột gia đình"},{"word":"contribute (v) / contribution (n)","ipa":"/kənˈtrɪbjuːt/","meaning":"đóng góp / sự đóng góp"},{"word":"deep-rooted (adj)","ipa":"/ˌdiːp ˈruːtɪd/","meaning":"lâu đời, ăn sâu bén rễ"},{"word":"extended family (n.phr)","ipa":"/ɪkˌstendɪd ˈfæməli/","meaning":"đại gia đình, gia đình nhiều thế hệ"},{"word":"fall in love with sb (idm)","ipa":"/fɔːl ɪn lʌv/","meaning":"phải lòng, yêu ai đó"},{"word":"historic (adj)","ipa":"/hɪˈstɒrɪk/","meaning":"có ý nghĩa lịch sử, quan trọng trong lịch sử"},{"word":"thankful (adj) / thank sb for sth","ipa":"/ˈθæŋkfl/","meaning":"biết ơn / cảm ơn ai đó"},{"word":"magnificent (adj)","ipa":"/mæɡˈnɪfɪsnt/","meaning":"tráng lệ, lộng lẫy"},{"word":"nuclear family (n.phr)","ipa":"/ˈnjuːkliə(r) ˈfæməli/","meaning":"gia đình hạt nhân"},{"word":"observe (v)","ipa":"/əbˈzɜːv/","meaning":"quan sát"},{"word":"occupied (adj)","ipa":"/ˈɒkjupaɪd/","meaning":"đã có người sử dụng, bị chiếm đóng"},{"word":"overcome (v)","ipa":"/ˌəʊvəˈkʌm/","meaning":"vượt qua"},{"word":"recognise (v)","ipa":"/ˈrekəɡnaɪz/","meaning":"công nhận, nhận ra"},{"word":"relative (n)","ipa":"/ˈrelətɪv/","meaning":"họ hàng, người thân"},{"word":"religious (adj)","ipa":"/rɪˈlɪdʒəs/","meaning":"thuộc về tôn giáo"},{"word":"show gratitude to sb","ipa":"/ʃəʊ ˈɡrætɪtjuːd tə/","meaning":"bày tỏ lòng biết ơn"},{"word":"take pride in / be proud of","ipa":"/teɪk praɪd ɪn/","meaning":"tự hào về ai / cái gì"},{"word":"well-preserved (adj)","ipa":"/ˌwel prɪˈzɜːvd/","meaning":"được bảo tồn tốt"}]},{"title":"Chủ điểm 1.2.2: Our experience","words":[{"word":"amazing (adj)","ipa":"/əˈmeɪzɪŋ/","meaning":"tuyệt vời, ngạc nhiên ở mức đáng ngưỡng mộ"},{"word":"brilliant (adj)","ipa":"/ˈbrɪliənt/","meaning":"xuất sắc, ấn tượng, thông minh"},{"word":"bully (v, n)","ipa":"/ˈbʊli/","meaning":"bắt nạt / kẻ bắt nạt"},{"word":"by mistake = by chance (idm)","ipa":"/baɪ mɪˈsteɪk/","meaning":"tình cờ, nhầm lẫn"},{"word":"eco-tour (n)","ipa":"/ˈiːkəʊ tʊə(r)/","meaning":"du lịch sinh thái"},{"word":"embarrassing (adj)","ipa":"/ɪmˈbærəsɪŋ/","meaning":"xấu hổ, ngại ngùng"},{"word":"exhilarating (adj)","ipa":"/ɪɡˈzɪləreɪtɪŋ/","meaning":"đầy phấn khích"},{"word":"experience (v, n)","ipa":"/ɪkˈspɪəriəns/","meaning":"trải qua, trải nghiệm; sự trải nghiệm"},{"word":"explore (v)","ipa":"/ɪkˈsplɔː(r)/","meaning":"khám phá, tìm tòi"},{"word":"forget (v) / unforgettable (adj)","ipa":"/fəˈɡet/","meaning":"quên / không thể quên"},{"word":"go blank (idm)","ipa":"/ɡəʊ blæŋk/","meaning":"trống rỗng, quên sạch"},{"word":"prehistoric (adj)","ipa":"/ˌpriːhɪˈstɔːrɪk/","meaning":"tiền sử"},{"word":"on purpose (idm)","ipa":"/ɒn ˈpɜːpəs/","meaning":"có chủ đích, cố ý"},{"word":"learn by heart (idm)","ipa":"/lɜːn baɪ hɑːrt/","meaning":"học thuộc lòng"},{"word":"learn by rote (idm)","ipa":"/lɜːn baɪ rəʊt/","meaning":"học vẹt"},{"word":"pleasant (adj) / unpleasant (adj)","ipa":"/ˈpleznt/","meaning":"dễ chịu, thoải mái / khó chịu"},{"word":"put up (v.phr)","ipa":"/pʊt ʌp/","meaning":"dựng lên"},{"word":"take pictures (idm)","ipa":"/teɪk ˈpɪktʃərz/","meaning":"chụp ảnh"},{"word":"thrilling (adj)","ipa":"/ˈθrɪlɪŋ/","meaning":"hồi hộp, gây phấn khích"},{"word":"revise (v)","ipa":"/rɪˈvaɪz/","meaning":"ôn tập"}]},{"title":"Chủ điểm 1.2.3: Vietnam: Then and Now","words":[{"word":"depend (v) / independent (adj)","ipa":"/dɪˈpend/","meaning":"phụ thuộc / độc lập, sự độc lập"},{"word":"democratic (adj)","ipa":"/ˌdeməˈkrætɪk/","meaning":"thuộc dân chủ, mang tính dân chủ"},{"word":"family-oriented (adj)","ipa":"/ˈfæməli ˈɔːrientɪd/","meaning":"hướng về, coi trọng gia đình"},{"word":"gathering (n)","ipa":"/ˈɡæðərɪŋ/","meaning":"sự đoàn tụ, buổi hội họp"},{"word":"helpless (adj)","ipa":"/ˈhelpləs/","meaning":"bất lực"},{"word":"hi-tech (adj)","ipa":"/ˌhaɪˈtek/","meaning":"công nghệ cao"},{"word":"influence (v/n)","ipa":"/ˈɪnfluəns/","meaning":"ảnh hưởng"},{"word":"living condition (n.phr)","ipa":"/ˈlɪvɪŋ kənˈdɪʃn/","meaning":"điều kiện sống"},{"word":"living standard (n.phr)","ipa":"/ˈlɪvɪŋ ˈstændəd/","meaning":"mức sống"},{"word":"memorize (v)","ipa":"/ˈmeməraɪz/","meaning":"ghi nhớ"},{"word":"opportunity (n)","ipa":"/ˌɒpəˈtjuːnəti/","meaning":"cơ hội"},{"word":"value (n, v)","ipa":"/ˈvæljuː/","meaning":"giá trị / tầm quan trọng / coi trọng"},{"word":"support (v, n)","ipa":"/səˈpɔːt/","meaning":"hỗ trợ, ủng hộ / sự hỗ trợ"},{"word":"popularity (n)","ipa":"/ˌpɒpjəˈlærəti/","meaning":"sự phổ biến"},{"word":"privacy (n)","ipa":"/ˈprɪvəsi/","meaning":"sự riêng tư"},{"word":"professional (adj)","ipa":"/prəˈfeʃənl/","meaning":"chuyên nghiệp"},{"word":"pursue (v)","ipa":"/pəˈsjuː/","meaning":"theo đuổi"},{"word":"reflect (v)","ipa":"/rɪˈflekt/","meaning":"phản ánh"},{"word":"replace (v)","ipa":"/rɪˈpleɪs/","meaning":"thay thế"},{"word":"variety (n)","ipa":"/vəˈraɪəti/","meaning":"sự đa dạng, nhiều loại"}]},{"title":"1.3. OUR WORLD","words":[]},{"title":"Chủ điểm 1.3.1: Natural wonders","words":[{"word":"access (n/v) / accessible (adj)","ipa":"/ˈækses/","meaning":"sự tiếp cận / tiếp cận với / có thể tới được"},{"word":"charming (adj)","ipa":"/ˈtʃɑːmɪŋ/","meaning":"cuốn hút, quyến rũ"},{"word":"crazy about (adj)","ipa":"/ˈkreɪzi əˈbaʊt/","meaning":"thích, mê"},{"word":"diversity (n)","ipa":"/daɪˈvɜːsəti/","meaning":"sự đa dạng"},{"word":"explore (v) / explorer (n)","ipa":"/ɪkˈsplɔː/","meaning":"thăm dò, khám phá, thám hiểm"},{"word":"formation (n)","ipa":"/fɔːrˈmeɪʃn/","meaning":"sự hình thành"},{"word":"hesitate (v) / hesitation (n)","ipa":"/ˈhezɪteɪt/","meaning":"do dự / sự do dự"},{"word":"landscape (n)","ipa":"/ˈlændskeɪp/","meaning":"cảnh quan, phong cảnh"},{"word":"limit (v) / limited (adj)","ipa":"/ˈlɪmɪt/","meaning":"hạn chế / bị hạn chế"},{"word":"peak (n)","ipa":"/piːk/","meaning":"đỉnh (núi)"},{"word":"permit (v) / permission (n)","ipa":"/pəˈmɪt/","meaning":"cho phép / sự cho phép"},{"word":"ranger (n)","ipa":"/ˈreɪndʒər/","meaning":"người bảo vệ rừng, bảo vệ công viên"},{"word":"majestic (adj)","ipa":"/məˈdʒestɪk/","meaning":"uy nghi, tráng lệ, hùng vĩ"},{"word":"mount (n, v) / mountainous (adj)","ipa":"/maʊnt/","meaning":"ngọn núi / leo lên núi / thuộc vùng núi"},{"word":"scenic (adj) / scenery (n)","ipa":"/ˈsiːnɪk/","meaning":"có cảnh đẹp thiên nhiên / phong cảnh"},{"word":"spectacular (adj)","ipa":"/spekˈtækjələr/","meaning":"đẹp mắt, ngoạn mục"},{"word":"spoil (v)","ipa":"/spɔɪl/","meaning":"làm hỏng, làm hư hại"},{"word":"sustainable (adj)","ipa":"/səˈsteɪnəbl/","meaning":"bền vững"},{"word":"urgent (adj)","ipa":"/ˈɜːdʒənt/","meaning":"gấp, cấp bách"},{"word":"wonder (n)","ipa":"/ˈwʌndə(r)/","meaning":"kì quan"}]},{"title":"Chủ điểm 1.3.2: Tourism","words":[{"word":"admire (v) / admiration (n)","ipa":"/ədˈmaɪər/","meaning":"ngưỡng mộ, chiêm ngưỡng / sự ngưỡng mộ"},{"word":"bed-and-breakfast (n.phr)","ipa":"/ˌbed ən ˈbrekfəst/","meaning":"nhà trọ, khách sạn kèm bữa sáng"},{"word":"destination (n)","ipa":"/ˌdestɪˈneɪʃn/","meaning":"điểm đến"},{"word":"domestic (adj)","ipa":"/dəˈmestɪk/","meaning":"nội địa, trong nước"},{"word":"embassy (n)","ipa":"/ˈembəsi/","meaning":"đại sứ quán"},{"word":"holidaymaker (n)","ipa":"/ˈhɔːlədeɪˌmeɪkər/","meaning":"người đi nghỉ, người đi du lịch"},{"word":"hostel (n)","ipa":"/ˈhɔːstl/","meaning":"nhà trọ, nhà nghỉ giá rẻ"},{"word":"hunt (for) (v)","ipa":"/hʌnt fə(r)/","meaning":"săn đuổi, tìm kiếm"},{"word":"impress (v) / impressive (adj)","ipa":"/ɪmˈpres/","meaning":"gây ấn tượng / ấn tượng"},{"word":"itinerary (n)","ipa":"/aɪˈtɪnərəri/","meaning":"lịch trình"},{"word":"make a reservation","ipa":"/meɪk ə ˌrezəˈveɪʃn/","meaning":"đặt chỗ / đặt trước"},{"word":"mouth-watering (adj)","ipa":"/ˈmaʊθ wɔːtərɪŋ/","meaning":"ngon lành, thơm ngon"},{"word":"package tour (n.phr)","ipa":"/ˈpækɪdʒ tʊə(r)/","meaning":"chuyến du lịch trọn gói"},{"word":"safari (n)","ipa":"/səˈfɑːri/","meaning":"chuyến đi khám phá thiên nhiên, ngắm động vật hoang dã"},{"word":"self-guided tour (n.phr)","ipa":"/ˌself ˈɡaɪdɪd tʊə(r)/","meaning":"chuyến tham quan tự túc"},{"word":"smooth (adj)","ipa":"/smuːð/","meaning":"trôi chảy, trơn tru"},{"word":"terraced field (n.phr)","ipa":"/ˈterəst fiːld/","meaning":"ruộng bậc thang"},{"word":"top up (v.phr)","ipa":"/tɒp ʌp/","meaning":"nạp thêm, làm đầy"},{"word":"travel agency (n.phr)","ipa":"/ˈtrævl ˈeɪdʒənsi/","meaning":"đại lí du lịch"},{"word":"work out (v.phr)","ipa":"/wɜːk aʊt/","meaning":"soạn thảo, lên kế hoạch, tìm ra"}]},{"title":"Chủ điểm 1.3.3: English in the world","words":[{"word":"belong to sth/sb","ipa":"/bɪˈlɒŋ/","meaning":"thuộc về"},{"word":"double-check (n, v)","ipa":"/ˌdʌbl ˈtʃek/","meaning":"kiểm tra lại, kiểm tra tỉ mỉ"},{"word":"bilingual (adj)","ipa":"/ˌbaɪˈlɪŋɡwəl/","meaning":"sử dụng được hai ngôn ngữ"},{"word":"come across (v.phr)","ipa":"/kʌm əˈkrɒs/","meaning":"tình cờ gặp"},{"word":"concentric (adj)","ipa":"/kənˈsentrɪk/","meaning":"đồng tâm"},{"word":"essential (adj) / essentially (adv)","ipa":"/ɪˈsenʃl/","meaning":"thiết yếu / về cơ bản"},{"word":"exchange student (n.phr)","ipa":"/ɪkˈstʃeɪndʒ ˈstjuːdnt/","meaning":"(du) học sinh trao đổi"},{"word":"figure out (v.phr)","ipa":"/ˈfɪɡjər aʊt/","meaning":"tìm hiểu, hiểu"},{"word":"fluent (adj)","ipa":"/ˈfluːənt/","meaning":"thành thạo, trôi chảy"},{"word":"go over (v.phr)","ipa":"/ɡəʊ ˈəʊvə(r)/","meaning":"ôn tập lại"},{"word":"immigrant (n)","ipa":"/ˈɪmɪɡrənt/","meaning":"người nhập cư"},{"word":"look up (v.phr)","ipa":"/lʊk ʌp/","meaning":"tra cứu"},{"word":"make sure (idm)","ipa":"/meɪk ʃʊr/","meaning":"đảm bảo"},{"word":"mean (v)","ipa":"/miːn/","meaning":"nghĩa là"},{"word":"note down (v.phr)","ipa":"/nəʊt daʊn/","meaning":"ghi chú, ghi chép"},{"word":"pick up (v.phr)","ipa":"/pɪk ʌp/","meaning":"học (ngôn ngữ tự nhiên)"},{"word":"propose (v)","ipa":"/prəˈpəʊz/","meaning":"đề xuất"},{"word":"official (adj)","ipa":"/əˈfɪʃl/","meaning":"chính thức"},{"word":"turn off (v.phr)","ipa":"/tɜːn ɒf/","meaning":"tắt"},{"word":"turn on (v.phr)","ipa":"/tɜːn ɒn/","meaning":"bật"}]},{"title":"1.4. OUR FUTURE","words":[]},{"title":"Chủ điểm 1.4.1: Living environment","words":[{"word":"cozy (adj) / coziness (n)","ipa":"/ˈkəʊzi/","meaning":"ấm cúng / sự ấm cúng"},{"word":"ecology (n)","ipa":"/iˈkɒlədʒi/","meaning":"sinh thái học"},{"word":"food chain (n.phr)","ipa":"/ˈfuːd tʃeɪn/","meaning":"chuỗi thức ăn"},{"word":"grassland (n)","ipa":"/ˈɡrɑːsˌlænd/","meaning":"đồng cỏ, bãi cỏ"},{"word":"habitat (n)","ipa":"/ˈhæbɪtæt/","meaning":"môi trường sống"},{"word":"household appliance (n.phr)","ipa":"/ˈhaʊshəʊld əˈplaɪəns/","meaning":"thiết bị dùng trong gia đình"},{"word":"landform (n)","ipa":"/ˈlændfɔːm/","meaning":"địa hình"},{"word":"living thing (n.phr)","ipa":"/ˈlɪv.ɪŋ θɪŋ/","meaning":"sinh vật sống"},{"word":"make up (v.phr)","ipa":"/meɪk ʌp/","meaning":"chiếm (bao nhiêu phần trăm)"},{"word":"nature reserve (n.phr)","ipa":"/ˈneɪtʃə rɪzɜːv/","meaning":"khu bảo tồn thiên nhiên"},{"word":"outer space (n.phr)","ipa":"/ˌaʊtə ˈspeɪs/","meaning":"ngoài vũ trụ"},{"word":"play an important part in","ipa":"/pleɪ ən ɪmˈpɔːtnt part ɪn/","meaning":"giữ vai trò quan trọng"},{"word":"pollute (v) / pollution (n)","ipa":"/pəˈluːt/","meaning":"gây ô nhiễm / sự ô nhiễm"},{"word":"sensor (n)","ipa":"/ˈsensər/","meaning":"cảm biến"},{"word":"significance (n) / significant (adj)","ipa":"/sɪɡˈnɪfɪkəns/","meaning":"ý nghĩa, tầm quan trọng / có ý nghĩa"},{"word":"raise awareness of","ipa":"/reɪz əˈweənəs əv/","meaning":"nâng cao nhận thức về"},{"word":"rely on (v.phr)","ipa":"/rɪˈlaɪ ɒn/","meaning":"phụ thuộc vào"},{"word":"species (n)","ipa":"/ˈspiːʃiːz/","meaning":"loài (động thực vật)"},{"word":"vital (adj)","ipa":"/ˈvaɪtl/","meaning":"quan trọng, cần thiết"},{"word":"voice assistant / water body","ipa":"/ˈvɔɪs əsɪstənt/","meaning":"trợ lí giọng nói / vùng nước, thuỷ vực"}]},{"title":"Chủ điểm 1.4.2: Jobs in the future","words":[{"word":"assembly worker (n.phr)","ipa":"/əˈsembli ˈwɜːkə(r)/","meaning":"công nhân dây chuyền, công nhân lắp ráp"},{"word":"bartend (v) / bartender (n)","ipa":"/ˈbɑːtend/","meaning":"pha chế và phục vụ đồ uống / nhân viên pha chế"},{"word":"career orientation (n.phr)","ipa":"/kəˈrɪə ˌɔːrienˈteɪʃn/","meaning":"định hướng nghề nghiệp"},{"word":"collaborate (v)","ipa":"/kəˈlæbəreɪt/","meaning":"cộng tác với, hợp tác với"},{"word":"demanding (adj)","ipa":"/dɪˈmɑːndɪŋ/","meaning":"đòi hỏi cao, yêu cầu cao"},{"word":"earn a living (v.phr)","ipa":"/ɜːn eɪ ˈlɪvɪŋ/","meaning":"kiếm sống"},{"word":"hand-eye coordination (n.phr)","ipa":"/hænd aɪ kəʊˌɔːdɪˈneɪʃən/","meaning":"kĩ năng phối hợp giữa tay và mắt"},{"word":"hands-on (adj)","ipa":"/ˌhændz ˈɒn/","meaning":"có tính thực tiễn, thực hành"},{"word":"innovate (v) / innovation (n)","ipa":"/ˈɪnəveɪt/","meaning":"đổi mới / sự đổi mới"},{"word":"make a career choice","ipa":"/meɪk ə kəˈrɪr tʃɔɪs/","meaning":"chọn nghề"},{"word":"personalized (adj)","ipa":"/ˈpɜːrsnəlaɪzd/","meaning":"được cá nhân hoá"},{"word":"psychologist (n)","ipa":"/saɪˈkɒlədʒɪst/","meaning":"nhà tâm lí học"},{"word":"professional (adj)","ipa":"/prəˈfeʃənl/","meaning":"chuyên nghiệp"},{"word":"skincare specialist (n.phr)","ipa":"/ˈskɪnker ˈspeʃəlɪst/","meaning":"chuyên viên chăm sóc da"},{"word":"turn up (v.phr)","ipa":"/tɜːn ʌp/","meaning":"chiếm (tỉ lệ), xuất hiện"},{"word":"replace (v)","ipa":"/rɪˈpleɪs/","meaning":"thay thế"},{"word":"work (v)","ipa":"/wɜːk/","meaning":"làm việc"},{"word":"solve (v)","ipa":"/sɒlv/","meaning":"giải quyết"},{"word":"impress (v)","ipa":"/ɪmˈpres/","meaning":"gây ấn tượng"},{"word":"collaborate (v)","ipa":"/kəˈlæbəreɪt/","meaning":"cộng tác, hợp tác"}]}];
+
+// ===== PROCESS DATA =====
+const GROUPS = {};
+let curGroup = null;
+const ALL_WORDS = [];
+VOCAB_RAW.forEach(item => {
+  if (!item.words.length) {
+    curGroup = item.title;
+    GROUPS[curGroup] = [];
+  } else {
+    if (!curGroup) curGroup = 'General';
+    GROUPS[curGroup].push({ sub: item.title, words: item.words });
+    item.words.forEach(w => ALL_WORDS.push({ ...w, topic: item.title, group: curGroup }));
+  }
+});
+
+// ===== STATE =====
+let selectedMode = 'topic';
+let selectedTopics = new Set();
+let selectedWordIds = new Set();
+let practiceType = 'flashcard';
+let sessionWords = [];
+// Timer settings
+let timerEnabled = false;
+let timerSeconds = 5;
+let activeTimer = null;
+// Flashcard state
+let fcDeck = [], fcIdx = 0, fcRound = 1, fcUnknown = [], fcFlipped = false;
+// Quiz state
+let quizWords = [], quizIdx = 0, quizCorrect = 0, quizWrong = 0;
+// Match state
+let matchPairs = [], matchSelected = null, matchCorrectCount = 0;
+let matchAllPairs = [];
+let matchDone = 0, matchBatch = [];
+// Match timer
+let matchTimerInterval = null, matchTimerRemaining = 0;
+
+// ===== THEME =====
+const saved = localStorage.getItem('vocab10-theme');
+if (saved === 'dark') { document.documentElement.dataset.theme = 'dark'; document.getElementById('themeBtn').textContent = '☀️'; }
+
+function toggleTheme() {
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  document.documentElement.dataset.theme = isDark ? 'light' : 'dark';
+  document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('vocab10-theme', isDark ? 'light' : 'dark');
+}
+document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+document.getElementById('homeBtn').addEventListener('click', goHome);
+
+// ===== TIMER SETTINGS =====
+function toggleTimerMode() {
+  timerEnabled = !timerEnabled;
+  document.getElementById('timerCheckbox').checked = timerEnabled;
+  document.getElementById('timerToggleRow').classList.toggle('active', timerEnabled);
+  document.getElementById('timerPanel').classList.toggle('hidden', !timerEnabled);
+}
+function syncTimerToggle() {
+  timerEnabled = document.getElementById('timerCheckbox').checked;
+  document.getElementById('timerToggleRow').classList.toggle('active', timerEnabled);
+  document.getElementById('timerPanel').classList.toggle('hidden', !timerEnabled);
+}
+function selectTimerPreset(sec, el) {
+  document.querySelectorAll('.timer-preset').forEach(p => p.classList.remove('selected'));
+  el.classList.add('selected');
+  const customWrap = document.getElementById('timerCustomWrap');
+  if (sec === 0) {
+    customWrap.classList.remove('hidden');
+    timerSeconds = parseInt(document.getElementById('timerCustomInput').value) || 10;
+  } else {
+    customWrap.classList.add('hidden');
+    timerSeconds = sec;
+  }
+}
+function setCustomTimer(v) { timerSeconds = Math.max(3, parseInt(v) || 10); }
+
+// ===== CIRCULAR TIMER RING =====
+const RING_R = 27, RING_CIRCUMFERENCE = 2 * Math.PI * RING_R; // ≈ 169.6
+
+function updateRing(id, textId, remaining, total) {
+  const ring = document.getElementById(id);
+  const text = document.getElementById(textId);
+  if (!ring || !text) return;
+  const pct = Math.max(0, remaining / total);
+  const offset = RING_CIRCUMFERENCE * (1 - pct);
+  ring.style.strokeDashoffset = offset;
+  text.textContent = Math.ceil(remaining);
+  ring.className = 'timer-ring-fill';
+  if (remaining <= total * 0.5 && remaining > total * 0.25) ring.classList.add('warning');
+  if (remaining <= total * 0.25) ring.classList.add('danger');
+}
+
+function updateMatchBar(remaining, total) {
+  const fill = document.getElementById('matchTimerFill');
+  const text = document.getElementById('matchTimerText');
+  if (!fill || !text) return;
+  const pct = Math.max(0, (remaining / total) * 100);
+  fill.style.width = pct + '%';
+  fill.className = 'match-timer-fill';
+  text.className = 'match-timer-text';
+  if (remaining <= total * 0.5 && remaining > total * 0.25) { fill.classList.add('warning'); text.classList.add('warning'); }
+  if (remaining <= total * 0.25) { fill.classList.add('danger'); text.classList.add('danger'); }
+  text.textContent = `⏱ ${Math.ceil(remaining)}s còn lại`;
+}
+
+function clearTimers() {
+  if (activeTimer) { clearInterval(activeTimer); activeTimer = null; }
+  if (matchTimerInterval) { clearInterval(matchTimerInterval); matchTimerInterval = null; }
+}
+
+// ===== BUILD TOPIC SELECTOR =====
+function buildTopicSelector() {
+  const container = document.getElementById('topicGroups');
+  container.innerHTML = '';
+  Object.entries(GROUPS).forEach(([group, subs]) => {
+    const gDiv = document.createElement('div');
+    gDiv.className = 'topic-group';
+    const totalW = subs.reduce((a, s) => a + s.words.length, 0);
+    gDiv.innerHTML = `<div class="topic-group-title">${group}<span class="topic-group-count">(${totalW} từ)</span></div>`;
+    const chips = document.createElement('div');
+    chips.className = 'topic-chips';
+    subs.forEach(sub => {
+      const chip = document.createElement('div');
+      chip.className = 'topic-chip';
+      chip.dataset.id = sub.sub;
+      chip.innerHTML = `${sub.sub.replace('Chủ điểm ', '')} <span class="chip-count">${sub.words.length}</span>`;
+      chip.onclick = () => toggleTopic(sub.sub, chip);
+      chips.appendChild(chip);
+    });
+    gDiv.appendChild(chips);
+    container.appendChild(gDiv);
+  });
+}
+function toggleTopic(id, el) {
+  if (selectedTopics.has(id)) { selectedTopics.delete(id); el.classList.remove('selected'); }
+  else { selectedTopics.add(id); el.classList.add('selected'); }
+}
+buildTopicSelector();
+
+// ===== WORD LIST =====
+let allWordsList = ALL_WORDS.map((w, i) => ({ ...w, id: i }));
+function buildWordList(filter = '') {
+  const list = document.getElementById('wordList');
+  const filtered = filter ? allWordsList.filter(w =>
+    w.word.toLowerCase().includes(filter.toLowerCase()) ||
+    w.meaning.toLowerCase().includes(filter.toLowerCase())
+  ) : allWordsList;
+  list.innerHTML = filtered.map(w => `
+    <div class="word-item ${selectedWordIds.has(w.id) ? 'selected' : ''}" onclick="toggleWord(${w.id}, this)">
+      <div class="word-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+      <div class="word-name">${w.word}</div>
+      <div class="word-meaning">${w.meaning}</div>
+    </div>`).join('');
+  document.getElementById('customCount').textContent = selectedWordIds.size;
+}
+function toggleWord(id, el) {
+  if (selectedWordIds.has(id)) { selectedWordIds.delete(id); el.classList.remove('selected'); }
+  else { selectedWordIds.add(id); el.classList.add('selected'); }
+  document.getElementById('customCount').textContent = selectedWordIds.size;
+}
+function filterWords(v) { buildWordList(v); }
+function selectAllWords() { allWordsList.forEach(w => selectedWordIds.add(w.id)); buildWordList(); }
+function clearWords() { selectedWordIds.clear(); buildWordList(); }
+
+// ===== MODE SELECTION =====
+function selectMode(mode) {
+  selectedMode = mode;
+  document.querySelectorAll('.mode-card').forEach(c => c.classList.toggle('selected', c.dataset.mode === mode));
+  document.getElementById('topicSelector').classList.toggle('hidden', mode !== 'topic');
+  document.getElementById('customSelector').classList.toggle('hidden', mode !== 'custom');
+  if (mode === 'custom') buildWordList();
+}
+function selectPractice(pt) {
+  practiceType = pt;
+  document.querySelectorAll('.practice-type').forEach(c => c.classList.toggle('selected', c.dataset.pt === pt));
+}
+
+function getSessionWords() {
+  if (selectedMode === 'topic') {
+    if (!selectedTopics.size) { showToast('Vui lòng chọn ít nhất 1 chủ điểm!'); return null; }
+    const words = [];
+    VOCAB_RAW.forEach(item => {
+      if (selectedTopics.has(item.title)) words.push(...item.words.map(w => ({ ...w })));
+    });
+    return words;
+  } else {
+    if (!selectedWordIds.size) { showToast('Vui lòng chọn ít nhất 4 từ!'); return null; }
+    return [...selectedWordIds].map(id => ({ ...allWordsList[id] }));
+  }
+}
+
+// ===== START SESSION =====
+function startSession() {
+  const words = getSessionWords();
+  if (!words || words.length < 2) { showToast('Cần ít nhất 2 từ để bắt đầu!'); return; }
+  sessionWords = shuffle([...words]);
+  clearTimers();
+  if (practiceType === 'flashcard') startFlashcard();
+  else startQuizSession();
+}
+
+// ===== FLASHCARD =====
+function startFlashcard() {
+  fcRound = 1; fcIdx = 0; fcUnknown = []; fcFlipped = false;
+  fcDeck = [...sessionWords];
+  showScreen('screenFlashcard');
+  renderFC();
+}
+
+function renderFC() {
+  if (fcIdx >= fcDeck.length) { endFlashcardRound(); return; }
+  clearTimers();
+  const w = fcDeck[fcIdx];
+  const inner = document.getElementById('fcInner');
+  inner.classList.remove('flipped');
+  fcFlipped = false;
+  document.getElementById('fcWord').textContent = w.word;
+  document.getElementById('fcIpaText').textContent = w.ipa;
+  document.getElementById('fcMeaning').textContent = w.meaning;
+  document.getElementById('fcActions').classList.add('hidden');
+  document.getElementById('fcHint').classList.remove('hidden');
+  document.getElementById('fcProgress').textContent = `${fcIdx + 1} / ${fcDeck.length}`;
+  document.getElementById('fcProgressFill').style.width = `${(fcIdx / fcDeck.length) * 100}%`;
+  document.getElementById('fcCounter').textContent = '';
+  const badge = document.getElementById('fcRoundBadge');
+  badge.textContent = fcRound === 1 ? 'Vòng 1' : fcRound === 2 ? 'Vòng 2' : 'Vòng 3 -- Từ chưa thuộc';
+  badge.className = 'round-badge r' + Math.min(fcRound, 3);
+  document.getElementById('fcUnknownCount').textContent = fcUnknown.length ? `${fcUnknown.length} từ chưa thuộc` : '';
+
+  // Timer
+  const timerWrap = document.getElementById('fcTimerWrap');
+  if (timerEnabled) {
+    timerWrap.classList.remove('hidden');
+    let remaining = timerSeconds;
+    updateRing('fcTimerRing', 'fcTimerText', remaining, timerSeconds);
+    const TICK = 0.1;
+    activeTimer = setInterval(() => {
+      remaining -= TICK;
+      updateRing('fcTimerRing', 'fcTimerText', remaining, timerSeconds);
+      if (remaining <= 0) {
+        clearInterval(activeTimer); activeTimer = null;
+        // Time's up → mark as unknown, advance
+        fcUnknown.push(fcDeck[fcIdx]);
+        fcIdx++;
+        showToast('⏰ Hết giờ — chưa thuộc');
+        renderFC();
+      }
+    }, TICK * 1000);
+  } else {
+    timerWrap.classList.add('hidden');
+  }
+}
+
+function flipCard() {
+  if (fcFlipped) return;
+  fcFlipped = true;
+  clearTimers(); // stop timer when flipped
+  document.getElementById('fcTimerWrap').classList.add('hidden');
+  document.getElementById('fcInner').classList.add('flipped');
+  setTimeout(() => {
+    document.getElementById('fcActions').classList.remove('hidden');
+    document.getElementById('fcHint').classList.add('hidden');
+  }, 300);
+}
+
+function markCard(knew) {
+  clearTimers();
+  if (!knew) fcUnknown.push(fcDeck[fcIdx]);
+  fcIdx++;
+  renderFC();
+}
+
+function endFlashcardRound() {
+  clearTimers();
+  if (fcRound === 1 && fcUnknown.length > 0) {
+    fcRound = 2; fcDeck = shuffle([...sessionWords]); fcIdx = 0; fcUnknown = []; renderFC();
+  } else if (fcRound === 2 && fcUnknown.length > 0) {
+    fcRound = 3; fcDeck = shuffle([...fcUnknown]); fcIdx = 0; fcUnknown = []; renderFC();
+  } else {
+    const total = sessionWords.length;
+    const wrong = fcUnknown.length;
+    showResult(total - wrong, wrong, total, true);
+  }
+}
+
+function speakIPA(e) {
+  e.stopPropagation();
+  const w = fcDeck[fcIdx];
+  if (!w) return;
+  const clean = w.word.replace(/\(.*?\)/g,'').replace(/→.*/,'').replace(/=.*/,'').replace(/\/.*\//g,'').trim();
+  const utt = new SpeechSynthesisUtterance(clean);
+  utt.lang = 'en-US'; utt.rate = 0.85;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utt);
+  const ipa = document.getElementById('fcIpa');
+  ipa.classList.add('speaking');
+  setTimeout(() => ipa.classList.remove('speaking'), 700);
+}
+
+// ===== MATCHING =====
+const MATCH_BATCH = 6;
+
+function startQuizSession() {
+  matchAllPairs = [...sessionWords]; matchCorrectCount = 0; matchDone = 0;
+  quizCorrect = 0; quizWrong = 0;
+  startMatching();
+}
+
+function startMatching() {
+  showScreen('screenMatch');
+  nextMatchBatch();
+}
+
+function nextMatchBatch() {
+  clearTimers();
+  const remaining = matchAllPairs.slice(matchDone, matchDone + MATCH_BATCH);
+  if (!remaining.length) { startQuizRound(); return; }
+  matchBatch = remaining;
+  matchSelected = null;
+  renderMatch();
+  if (timerEnabled) startMatchBatchTimer();
+}
+
+function startMatchBatchTimer() {
+  const sec = timerSeconds * matchBatch.length; // total seconds for whole batch
+  matchTimerRemaining = sec;
+  document.getElementById('matchTimerSection').classList.remove('hidden');
+  updateMatchBar(matchTimerRemaining, sec);
+  const TICK = 0.1;
+  matchTimerInterval = setInterval(() => {
+    matchTimerRemaining -= TICK;
+    updateMatchBar(matchTimerRemaining, sec);
+    if (matchTimerRemaining <= 0) {
+      clearInterval(matchTimerInterval); matchTimerInterval = null;
+      // Mark all unmatched as incorrect
+      const unmatched = matchBatch.filter(w =>
+        !document.querySelector(`#matchLeft .match-tile.correct[data-id="${CSS.escape(w.word)}"]`)
+      );
+      quizWrong += unmatched.length;
+      showToast(`⏰ Hết giờ — ${unmatched.length} từ chưa nối`);
+      matchDone += matchBatch.length;
+      setTimeout(nextMatchBatch, 600);
+    }
+  }, TICK * 1000);
+}
+
+function renderMatch() {
+  const total = matchAllPairs.length;
+  document.getElementById('matchProgress').textContent = `${matchCorrectCount} / ${total} cặp`;
+  document.getElementById('matchProgressFill').style.width = `${(matchCorrectCount / total) * 100}%`;
+  document.getElementById('matchScore').textContent = '';
+  if (!timerEnabled) document.getElementById('matchTimerSection').classList.add('hidden');
+
+  const words = shuffle(matchBatch.map(w => ({ id: w.word, text: w.word, type: 'word' })));
+  const meanings = shuffle(matchBatch.map(w => ({ id: w.word, text: w.meaning, type: 'meaning' })));
+
+  const left = document.getElementById('matchLeft');
+  const right = document.getElementById('matchRight');
+  left.innerHTML = words.map(w => `<div class="match-tile" data-id="${escHtml(w.id)}" data-type="word" onclick="selectMatch(this)">${escHtml(w.text)}</div>`).join('');
+  right.innerHTML = meanings.map(w => `<div class="match-tile" data-id="${escHtml(w.id)}" data-type="meaning" onclick="selectMatch(this)">${escHtml(w.text)}</div>`).join('');
+}
+
+function escHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function selectMatch(el) {
+  if (el.classList.contains('correct')) return;
+  if (matchSelected && matchSelected === el) { el.classList.remove('selected'); matchSelected = null; return; }
+  if (matchSelected && matchSelected.dataset.type === el.dataset.type) {
+    matchSelected.classList.remove('selected'); matchSelected = el; el.classList.add('selected'); return;
+  }
+  if (!matchSelected) { matchSelected = el; el.classList.add('selected'); return; }
+  const a = matchSelected, b = el;
+  if (a.dataset.id === b.dataset.id) {
+    a.classList.remove('selected'); a.classList.add('correct','matched');
+    b.classList.add('correct','matched');
+    matchCorrectCount++;
+    document.getElementById('matchProgress').textContent = `${matchCorrectCount} / ${matchAllPairs.length} cặp`;
+    document.getElementById('matchProgressFill').style.width = `${(matchCorrectCount / matchAllPairs.length) * 100}%`;
+    matchSelected = null;
+    const batchDone = document.querySelectorAll('#matchLeft .match-tile.correct').length === matchBatch.length;
+    if (batchDone) { matchDone += matchBatch.length; setTimeout(nextMatchBatch, 500); }
+  } else {
+    a.classList.add('wrong'); b.classList.add('wrong');
+    setTimeout(() => { a.classList.remove('wrong','selected'); b.classList.remove('wrong'); matchSelected = null; }, 500);
+  }
+}
+
+// ===== QUIZ (MCQ) =====
+function startQuizRound() {
+  clearTimers();
+  quizWords = shuffle([...matchAllPairs]);
+  quizIdx = 0;
+  showScreen('screenQuiz');
+  renderQuiz();
+}
+
+function renderQuiz() {
+  clearTimers();
+  if (quizIdx >= quizWords.length) { showResult(quizCorrect, quizWrong, quizWords.length, false); return; }
+  const w = quizWords[quizIdx];
+  const others = shuffle(ALL_WORDS.filter(x => x.meaning !== w.meaning)).slice(0, 3);
+  const opts = shuffle([w, ...others]);
+  const letters = ['A','B','C','D'];
+
+  document.getElementById('quizProgress').textContent = `${quizIdx + 1} / ${quizWords.length}`;
+  document.getElementById('quizProgressFill').style.width = `${(quizIdx / quizWords.length) * 100}%`;
+  document.getElementById('quizScore').textContent = `✓ ${quizCorrect}  ✗ ${quizWrong}`;
+  document.getElementById('quizNextBtn').classList.add('hidden');
+
+  const area = document.getElementById('quizCardArea');
+  area.innerHTML = `
+    <div class="quiz-card">
+      <div class="quiz-q-label">Chọn nghĩa đúng</div>
+      <div class="quiz-word">${escHtml(w.word)}</div>
+      <div class="quiz-ipa">${escHtml(w.ipa)}</div>
+      <div class="quiz-opts">
+        ${opts.map((o,i) => `
+          <div class="quiz-opt" onclick="answerQuiz(this,'${escHtml(o.meaning)}','${escHtml(w.meaning)}')">
+            <div class="opt-letter">${letters[i]}</div>
+            <span>${escHtml(o.meaning)}</span>
+          </div>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="quizFb"></div>
+    </div>`;
+
+  // Timer for quiz
+  const timerWrap = document.getElementById('quizTimerWrap');
+  if (timerEnabled) {
+    timerWrap.classList.remove('hidden');
+    let remaining = timerSeconds;
+    updateRing('quizTimerRing', 'quizTimerText', remaining, timerSeconds);
+    const TICK = 0.1;
+    activeTimer = setInterval(() => {
+      remaining -= TICK;
+      updateRing('quizTimerRing', 'quizTimerText', remaining, timerSeconds);
+      if (remaining <= 0) {
+        clearInterval(activeTimer); activeTimer = null;
+        // Auto-mark wrong
+        document.querySelectorAll('.quiz-opt').forEach(o => o.classList.add('disabled'));
+        const fb = document.getElementById('quizFb');
+        fb.textContent = '⏰ Hết giờ — đáp án đúng đã được tô màu xanh'; fb.className = 'quiz-feedback fail';
+        document.querySelectorAll('.quiz-opt').forEach(o => {
+          if (o.querySelector('span').textContent === w.meaning) o.classList.add('correct');
+        });
+        quizWrong++;
+        document.getElementById('quizScore').textContent = `✓ ${quizCorrect}  ✗ ${quizWrong}`;
+        document.getElementById('quizNextBtn').classList.remove('hidden');
+      }
+    }, TICK * 1000);
+  } else {
+    timerWrap.classList.add('hidden');
+  }
+}
+
+function answerQuiz(el, chosen, correct) {
+  if (el.classList.contains('disabled')) return;
+  clearTimers();
+  document.getElementById('quizTimerWrap').classList.add('hidden');
+  document.querySelectorAll('.quiz-opt').forEach(o => o.classList.add('disabled'));
+  const fb = document.getElementById('quizFb');
+  if (chosen === correct) {
+    el.classList.add('correct'); quizCorrect++;
+    fb.textContent = '✓ Chính xác!'; fb.className = 'quiz-feedback ok';
+  } else {
+    el.classList.add('wrong'); quizWrong++;
+    fb.textContent = '✗ Sai rồi -- đáp án đúng đã được tô màu xanh'; fb.className = 'quiz-feedback fail';
+    document.querySelectorAll('.quiz-opt').forEach(o => {
+      if (o.querySelector('span').textContent === correct) o.classList.add('correct');
+    });
+  }
+  document.getElementById('quizScore').textContent = `✓ ${quizCorrect}  ✗ ${quizWrong}`;
+  document.getElementById('quizNextBtn').classList.remove('hidden');
+}
+
+function nextQuiz() { quizIdx++; renderQuiz(); }
+
+// ===== RESULT =====
+function showResult(correct, wrong, total, isFC) {
+  clearTimers();
+  const pct = Math.round((correct / total) * 100);
+  document.getElementById('resultScore').textContent = pct + '%';
+  document.getElementById('resultScoreSub').textContent = `${correct} / ${total} ${isFC ? 'từ đã thuộc' : 'câu đúng'}`;
+  document.getElementById('rCorrect').textContent = correct;
+  document.getElementById('rWrong').textContent = wrong;
+  document.getElementById('rTotal').textContent = total;
+  let stars = '⭐⭐⭐', title = 'Xuất sắc!', desc = 'Bạn đã nắm vững từ vựng ở mức rất tốt!';
+  if (pct < 50) { stars = '💪'; title = 'Cần ôn thêm!'; desc = 'Đừng nản, hãy luyện lại những từ chưa thuộc nhé.'; }
+  else if (pct < 75) { stars = '⭐⭐'; title = 'Khá tốt!'; desc = 'Bạn đã nắm được hơn nửa số từ, tiếp tục luyện tập!'; }
+  document.getElementById('resultStars').textContent = stars;
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultDesc').textContent = desc;
+  showScreen('screenResult');
+}
+
+function retrySession() {
+  if (practiceType === 'flashcard') startFlashcard();
+  else startQuizSession();
+}
+
+function endSession() {
+  if (confirm('Kết thúc phiên luyện tập?')) { clearTimers(); goHome(); }
+}
+
+function goHome() { clearTimers(); showScreen('screenHome'); }
+
+// ===== UTILITIES =====
+function showScreen(id) {
+  ['screenHome','screenFlashcard','screenMatch','screenQuiz','screenResult']
+    .forEach(s => document.getElementById(s).classList.toggle('hidden', s !== id));
+}
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i],a[j]] = [a[j],a[i]]; }
+  return a;
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ===== KEYBOARD SHORTCUTS =====
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('screenFlashcard').classList.contains('hidden')) {
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!fcFlipped) flipCard(); }
+    if (e.key === 'ArrowRight' && fcFlipped) markCard(true);
+    if (e.key === 'ArrowLeft' && fcFlipped) markCard(false);
+  }
+  if (!document.getElementById('screenQuiz').classList.contains('hidden')) {
+    if ((e.key === 'Enter' || e.key === ' ') && !document.getElementById('quizNextBtn').classList.contains('hidden')) {
+      e.preventDefault(); nextQuiz();
+    }
+  }
+});
+</script>
+
+</body>
+</html>
